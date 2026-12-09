@@ -3,7 +3,7 @@
 Uporabnik je Mihael Klevže (Sadless Media, Maribor), ki vodi Instagram, snemanje in spletno stran za stranko **Hungry Goat**. Z uporabnikom komuniciraj v slovenščini; dokumenti za stranko uporabljajo vikanje.
 
 ## Stranka
-- Hungry Goat: licenciran osebni trener iz Maribora, trenira v **TNT Gym**. Ciljna skupina 25–50 let.
+- Hungry Goat: licenciran osebni trener iz Maribora, trenira v **TNT Gym** (javno tega ne omenjamo). Ciljna skupina 25–50 let.
 - Storitve: osebni treningi 1 na 1, online coaching, skupinske vadbe. Ločena znamka oblačil Hungry Goat Clothing (@hungrygoat.clothing).
 - Gostovanje pri Neoservu (cPanel, uporabnik `hungrygoat`, SSL, Oranžni paket); coming soon stran je naložena v `public_html` (16. 10. 2026). **Domena hungrygoat.com NI naša:** registrirana je od 20. 4. 2006 pri Squarespace (tretja oseba, zaklenjena za prenos, poteče 20. 4. 2027). Uporabnik jo je »kupil« pri Neoservu, a jo Neoserv kaže le kot zunanjo domeno z gumbom »Prenos k nam« – naročilo je treba razčistiti s podporo Neoserva. Proste (16. 10. 2026): hungry-goat.com, hungrygoat.net, hungrygoatfit.com, hungrygoatcoach.com; hungrygoat.si po DNS verjetno prosta. hungrygoat.eu je zasedena. Spletna trgovina pride kasneje (WooCommerce na Neoservu).
 - Paketa Sadless Media: Začetek 290 €/mesec, Rast 490 €/mesec. Cena spletne strani (590 €, s paketom Rast 490 €) je predlog, ki ga uporabnik še ni potrdil.
@@ -15,6 +15,8 @@ Uporabnik je Mihael Klevže (Sadless Media, Maribor), ki vodi Instagram, snemanj
 - Prehrana v vsebinah **brez štetja kalorij** (porcije z dlanjo/pestjo).
 - Pri fotografijah se mora videti obraz ali vaja, nikoli samo noge. Na nekaterih fotografijah je napis »KingsBox«.
 - Izjave strank na spletni strani so primeri — pred objavo jih je treba zamenjati s pravimi ali odstraniti.
+- **Cen ne objavljamo nikjer** (navodilo uporabnika 9. 12. 2026): storitve so »po dogovoru«, na spletni strani »Pošlji povpraševanje«. Cene oblačil v `shop.html` še čakajo na odločitev.
+- **TNT Gym ne omenjamo** (ne na spletni strani, ne na Instagramu, ne na coming soon) – samo Maribor.
 
 ## Struktura
 - `index.html` — spletna stran (SL/EN), `?static` za posnetke zaslona.
@@ -29,7 +31,7 @@ Uporabnik je Mihael Klevže (Sadless Media, Maribor), ki vodi Instagram, snemanj
 - `Logotipi/` — vsi logotipi v SVG z jasnimi imeni. Glavni logotip (vir `img/logo/glavni-logotip-vir.png`, poslal uporabnik) vektorizira `cgp/vectorize_logo.py` (potrace, prosojno ozadje) in izdela tudi PNG v `img/logo/`. Po spremembi logotipa ponovno zaženi `premium.py`, `women.py`, `designs.py stay-hungry-metal ostani-lacen goat-acronym`, `mockups.py` + `export.py mock` in mockupe izdelkov iz `mockups/studio.html`. `img/brand/` — metal napisi (SVG) za spletno stran; `cgp/instagram/` — naslovnice izpostavljenih zgodb in predloga objave.
 - `cgp/` — celostna grafična podoba in Drop 02 (fitnes × metal): `designs.py` (napisni logotipi, znaki, motivi za majice; vse v vektorju, besedilo v krivuljah), `mockups.py` (majice, jopa s kozjimi rogovi na kapuci), `lib.py` (pisave → krivulje, generator rogov, ročka), `export.py` (PNG za tisk 3600 px v `tisk/`, mockupi JPG v `mockupi/`), `predstavitev/` (stran za claude.ai). Zahteva `pip install fonttools uharfbuzz skia-pathops pillow playwright`. Pisave v `cgp/fonts/` (OFL). Barve za tisk: `WAYS=black,bone,orange python designs.py`. Metal smer (aktualna, po primerih uporabnika: black metal/deathcore merch): `bm.py` (napis s konicami, kapljami, trni, graviran rog) in `metal.py` (tiskovine `svg/bm-*.svg`, mockupi `mock/metal-*`). Brez pentagramov in obrnjenih križev, razen če uporabnik izrecno želi.
 
-- `Instagram objave/` — prvih 12 objav za @hungrygoat (16 slik 1080×1350, profilna slika z logotipom HG, `izpostavljene/`). Izdelava: `python cgp/ig_prep.py <mapa>` (obrez 4:5, zabris napisa KingsBox, barvna obdelava fotografij iz `slike 2048px/`), nato `python cgp/ig_posts.py <mapa> "Instagram objave"`. Stran z načrtom: `cgp/predstavitev-instagram/`.
+- `Instagram/` — vse za Instagram @hungrygoat (za uporabnika): `NAVODILA – Instagram Hungry Goat.pdf`, `Predogled profila.png`, `1 Profil/` (profilna slika, kaj vpisati, odgovori na DM), `2 Objave/` (12 map po datumih od 9. 12. 2026: slike + OPIS.txt), `3 Zgodbe (stories)/`, `4 Izpostavljene zgodbe/`, `5 Reelsi (videi)/` (naslovnica + scenarij + opis; video.mp4 doda uporabnik), `6 URNIK OBJAV.txt`. Izdelava: `python cgp/ig_prep.py <prep>` → `python cgp/ig_posts.py <prep> <render>` → `python cgp/ig_stories.py <st>` → `python cgp/ig_folder.py <render> <st> Instagram` → `python cgp/ig_navodila.py Instagram`. Vsa besedila (bio, opisi, scenariji, DM odgovori) so v `cgp/ig_data.py`. Stran z načrtom: `cgp/predstavitev-instagram/` (POSTS/FIELDS iz ig_data). Instagram je uporabnik odprl 9. 12. 2026; objave nalaga sam (ni povezave za objavljanje).
 
 Lokalni strežnik: `python -m http.server 8080` v korenu projekta (glej `.claude/launch.json`). Skripte za PDF in mockupe zahtevajo Chrome in tečejo na računalniku uporabnika.
 

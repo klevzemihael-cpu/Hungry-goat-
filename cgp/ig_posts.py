@@ -8,7 +8,7 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-PREP = Path(sys.argv[1]).resolve()
+PREP = Path(sys.argv[1]).resolve()  # mapa iz ig_prep.py
 OUT = Path(sys.argv[2]).resolve()
 OUT.mkdir(parents=True, exist_ok=True)
 TMP = PREP.parent / "html"
@@ -65,7 +65,7 @@ POSTS["01-uvod"] = page(photo("4073") + "<div class='sb'></div>" + f"""
 </div>""" + foot())
 
 # 02 · storitve (karusel, naslovnica)
-rows = [("01", "1 na 1", "Osebni treningi v TNT Gym"), ("02", "Online coaching", "Program, popravki in podpora od kjerkoli"),
+rows = [("01", "1 na 1", "Osebni treningi v Mariboru"), ("02", "Online coaching", "Program, popravki in podpora od kjerkoli"),
         ("03", "Skupinske vadbe", "Energija ekipe, trener ob tebi")]
 r = "".join(f"<div style='display:flex;gap:34px;align-items:baseline;padding:30px 0;border-top:2px solid #2A2826'>"
             f"<div class='h' style='font-size:64px;color:#FF5A1F;width:90px'>{n}</div><div><div class='h' style='font-size:66px'>{t}</div>"
@@ -77,9 +77,9 @@ POSTS["02-storitve"] = page(f"""
 <div class='k' style='margin-top:34px;color:#A39E95'>Povleci za podrobnosti →</div></div>""" + foot())
 
 # 02a–c · strani karusela
-slides = [("02a-1na1", "4005", "1 na 1", ["Ocena in meritve na prvem treningu", "Program po tvoji meri", "Tehnika pred težo, napredek vsak teden"], "od 30 € / trening"),
-          ("02b-online", "4030", "Online coaching", ["Program v aplikaciji z video vajami", "Popravki tehnike po tvojem videu", "Tedenski pregled in sporočila"], "79 € / mesec"),
-          ("02c-skupine", "4084", "Skupinske vadbe", ["Največ 10 ljudi v skupini", "Moč, kondicija in tehnika", "Skupnost Hungry Goat"], "45 € / mesec")]
+slides = [("02a-1na1", "4005", "1 na 1", ["Ocena in meritve na prvem treningu", "Program po tvoji meri", "Tehnika pred težo, napredek vsak teden"], "Po dogovoru · DM »GOAT«"),
+          ("02b-online", "4030", "Online coaching", ["Program v aplikaciji z video vajami", "Popravki tehnike po tvojem videu", "Tedenski pregled in sporočila"], "Po dogovoru · DM »GOAT«"),
+          ("02c-skupine", "4084", "Skupinske vadbe", ["Največ 10 ljudi v skupini", "Moč, kondicija in tehnika", "Skupnost Hungry Goat"], "Po dogovoru · DM »GOAT«")]
 for key, ph, title, items, price in slides:
     li = "".join(f"<div class='sub' style='padding:14px 0 14px 40px;position:relative'><span style='position:absolute;left:0;top:34px;width:22px;height:4px;background:#FF5A1F'></span>{x}</div>" for x in items)
     POSTS[key] = page(photo(ph) + "<div class='sb' style='background:linear-gradient(to top,rgba(8,8,8,.97) 0%,rgba(8,8,8,.9) 40%,rgba(8,8,8,0) 70%)'></div>" + f"""
@@ -91,7 +91,7 @@ for key, ph, title, items, price in slides:
 POSTS["03-prvi-trening"] = page(photo("4081", "center 20%") + "<div class='sb'></div>" + f"""
 <div class='pad' style='top:84px'><div style='display:inline-block;background:#FF5A1F;color:#0E0E0E;font:800 26px Inter;letter-spacing:.22em;padding:14px 22px'>BREZPLAČNO</div></div>
 <div class='pad' style='bottom:190px'>
-  <div class='h' style='font-size:150px'>Prvi trening<br>je <em>na meni.</em></div>
+  <div class='h' style='font-size:150px'>Prvi posvet<br>je <em>na meni.</em></div>
   <div class='sub' style='margin-top:30px'>Napiši <b style='color:#F2EEE6'>GOAT</b> v sporočilo in se dogovoriva.</div>
 </div>""" + foot())
 
@@ -105,7 +105,7 @@ POSTS["04-citat"] = page(f"""
 # 05 · čista fotografija
 POSTS["05-portret"] = page(photo("4011") + f"""
 <div class='st' style='background:linear-gradient(to bottom,rgba(8,8,8,.7) 0%,rgba(8,8,8,0) 20%)'></div>
-<div class='pad' style='top:70px'><div class='k' style='color:#F2EEE6'>TNT Gym · Maribor</div></div>
+<div class='pad' style='top:70px'><div class='k' style='color:#F2EEE6'>Maribor</div></div>
 <img src='{LOGO}/glavni-logotip.svg' style='position:absolute;right:66px;bottom:66px;width:170px'>""")
 
 # 06 · prehrana (svetla)
@@ -166,24 +166,25 @@ POSTS["11-skupinske"] = page(photo("4152", "center 40%") + "<div class='sb' styl
 <div class='pad' style='bottom:190px'>
   <div class='k'>Skupinske vadbe</div>
   <div class='h' style='font-size:156px;margin-top:22px'>Treniraj<br>s <em>čredo.</em></div>
-  <div class='sub' style='margin-top:24px'>Torek in četrtek · 19:00 · TNT Gym Maribor</div>
+  <div class='sub' style='margin-top:24px'>Moč, kondicija in tehnika · Maribor</div>
 </div>""" + foot())
 
 # 12 · ustanovni člani (oranžna)
 boxes = "".join("<div style='aspect-ratio:1;border:5px solid #0E0E0E'></div>" for _ in range(10))
 POSTS["12-prvih-10"] = page(f"""
 <div class='pad' style='top:100px'><div class='k' style='color:#0E0E0E'>Ustanovni člani</div>
-<div class='h' style='font-size:176px;margin-top:22px;color:#0E0E0E'>Prvih 10<br>dobi −30 %</div></div>
+<div class='h' style='font-size:176px;margin-top:22px;color:#0E0E0E'>Iščem<br>prvih 10.</div></div>
 <div class='pad' style='top:640px;display:grid;grid-template-columns:repeat(5,1fr);gap:18px'>{boxes}</div>
-<div class='pad' style='top:1020px'><div style='font:700 32px/1.4 Inter;color:#0E0E0E'>3 mesece −30 % · majica Hungry Goat gratis<br>Cena ostane zaklenjena, dokler treniraš.</div></div>""",
+<div class='pad' style='top:1020px'><div style='font:700 32px/1.4 Inter;color:#0E0E0E'>Posebni pogoji za prve člane.<br>Napiši GOAT v sporočilo.</div></div>""",
     bg="#FF5A1F").replace("<div class='grain'></div>", "<div class='grain' style='mix-blend-mode:multiply;opacity:.14'></div>" + foot(dark=True))
 
 # profilna slika
 PROFILE = f"<!doctype html><html><head><style>html,body{{margin:0;width:1080px;height:1080px;background:#0E0E0E;display:grid;place-items:center}}</style></head><body><img src='{LOGO}/glavni-logotip.svg' style='width:940px'></body></html>"
 
 with sync_playwright() as pw:
-    exe = "/opt/pw-browsers/chromium-1194/chrome-linux/chrome"
-    b = pw.chromium.launch(executable_path=exe) if os.path.exists(exe) else pw.chromium.launch()
+    import glob
+    exe = next(iter(sorted(glob.glob("/opt/pw-browsers/chromium-*/chrome-linux*/chrome"), reverse=True)), None)
+    b = pw.chromium.launch(executable_path=exe) if exe else pw.chromium.launch()
     for name, html in list(POSTS.items()) + [("00-profilna-slika", PROFILE)]:
         f = TMP / f"{name}.html"
         f.write_text(html, encoding="utf-8")
