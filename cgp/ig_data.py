@@ -53,7 +53,7 @@ OBJAVE = [
     ("09", "sreda 16. 12.", "Prvi posvet (pripni)", ["03-prvi-trening"], "trener",
      "Prvi posvet je na meni. Brez obveznosti. 🐐\n\nKaj te čaka:\n– pogovor o tvojem cilju\n– ocena gibanja in moči\n"
      "– predlog programa in pogojev\n\nNapiši GOAT v sporočilo in dogovoriva termin.",
-     "Pripni na profil. Nato vrstni red pripetih uredi tako, da je Uvod prvi (glej navodila, poglavje 3)."),
+     "Pripni na profil. Nato vrstni red pripetih uredi tako, da je Uvod prvi (navodila, poglavje 4)."),
     ("10", "petek 18. 12.", "Drop 02 kmalu", ["08-drop-teaser"], "obleka",
      "Drop 02 prihaja. 🐐\n\nJopa z rogovi na kapuci, majice Feed the Beast, Earn Your Horns in Barbell Club.\n\nSledi @hungrygoat.clothing in izveš prvi.",
      "Pred objavo preveri, da profil @hungrygoat.clothing obstaja. Če ne, odstrani zadnji stavek in označbo."),
@@ -64,7 +64,7 @@ OBJAVE = [
      "Iščem prvih 10 ustanovnih članov. 🐐\n\nUstanovni člani dobijo posebne pogoje, ki ostanejo, dokler treniraš. "
      "V zameno deliš svojo zgodbo in napredek.\n\nKo je 10 mest zasedenih, ponudbe ni več. Prosta mesta sproti objavljam v zgodbah.\n\n"
      "Napiši GOAT v sporočilo.",
-     "Od tega dne naprej vsak petek zgodba »Še X od 10« (mapa 3 Zgodbe/Predloge)."),
+     "Od tega dne naprej vsak petek zgodba »Še X od 10« (predloge 05-prosta-mesta v mapi Zgodbe)."),
 ]
 
 # (mapa, naslovnica, naslov, dolžina, scenarij, opis, ključniki)
@@ -111,6 +111,58 @@ REELSI = [
      "Treniraj s čredo. 🐐\n\nMoč, kondicija in tehnika v skupini največ 10 ljudi.\n\nTermini in pogoji po dogovoru – napiši SKUPINA v sporočilo.",
      "skupine"),
 ]
+
+# Zmontirani videi (računalnik: D:\Claude\Video\hungry_goat; naloženi tudi na Google Drive).
+# ključ: (datoteka, naslov, naslovnica, opis, ključniki)
+VIDEI = {
+    "V1": ("HG_01_Uvod.mp4", "Uvod", "v1-uvod",
+           "Kdo je Hungry Goat? 🐐\n\nLicenciran osebni trener iz Maribora. Pomagam ti postati močnejši, bolj fit in bolj "
+           "samozavesten – s treningom, ki ga zdržiš, in prehrano brez štetja kalorij.\n\n"
+           "Osebni treningi 1 na 1, online coaching in vodene vadbe.\n\n👉 Napiši GOAT v sporočilo in začniva.", "trener"),
+    "V2": ("HG_02_Osebni_treningi.mp4", "Osebni treningi", "v2-osebni",
+           "Osebni trening 1 na 1. 💪\n\nProgram samo zate, tehnika pred težo in nekdo, ki te pripelje čez zadnjo ponovitev.\n\n"
+           "Prvi posvet je brezplačen. Napiši GOAT v sporočilo in dogovoriva termin.", "trener"),
+    "V3": ("HG_03_Vodene_vadbe.mp4", "Vodene vadbe", "v3-vodene",
+           "Vodene vadbe v Mariboru. 🔥\n\nTreniraš v skupini, tehniko pa ti popravljam sproti. Moč, kondicija in energija, "
+           "ki te nese do konca.\n\nTermini in pogoji po dogovoru – napiši SKUPINA v sporočilo.", "skupine"),
+    "V4": ("HG_04_Online_coaching.mp4", "Online coaching", "r2-online",
+           "Nimaš časa za fitnes s trenerjem? Trener gre s tabo. 📱\n\n1. program zate v aplikaciji\n2. popravki tehnike po tvojem videu\n"
+           "3. tedenski pregled\n\nPogoji po dogovoru – napiši GOAT v sporočilo.", "trener"),
+    "V5": ("HG_05_Cinematic.mp4", "Stay hungry", "v5-stay-hungry",
+           "Stay hungry. 🐐\n\nNi bližnjic. Je samo delo – trening za treningom, dan za dnem.\n\nOstani lačen. Postani GOAT.", "trener"),
+}
+
+# Vrstni red vseh objav (fotografije iz OBJAVE + reelsi iz VIDEI). Objave ob 19:00.
+# (vrsta, ključ, dan) – za fotografije je dan že v OBJAVE
+_PLAN = [("objava", n, None) for n in ("01", "02", "03", "04", "05", "06")] + [
+    ("reel", "V1", "četrtek 10. 12."), ("objava", "07", None), ("reel", "V2", "nedelja 13. 12."),
+    ("objava", "08", None), ("reel", "V4", "torek 15. 12."), ("objava", "09", None),
+    ("reel", "V5", "četrtek 17. 12."), ("objava", "10", None), ("reel", "V3", "nedelja 20. 12."),
+    ("objava", "11", None), ("objava", "12", None),
+]
+
+NAVODILO_REEL = ("REEL\n1. Video in naslovnico iz te mape shrani na telefon.\n2. Instagram → + → Reel → izberi video.\n"
+                 "3. Uredi naslovnico → Dodaj iz galerije → naslovnica.\n4. Prilepi opis, dodaj lokacijo Maribor, vklopi »Deli tudi v vir«.\n"
+                 "5. Objavi ob 19:00 in reel deli v zgodbo.")
+
+
+def plan():
+    """Vse objave po vrsti: seznam slovarjev s št., dnevom, vrsto, naslovom, opisom, ključniki, opombo in slikami/videom."""
+    obj = {o[0]: o for o in OBJAVE}
+    out = []
+    for i, (vrsta, k, dan) in enumerate(_PLAN, 1):
+        st = f"{i:02d}"
+        if vrsta == "objava":
+            _, dan, naslov, slike, ht, opis, opomba = obj[k]
+            out.append(dict(st=st, dan=dan, vrsta=vrsta, naslov=naslov, opis=opis, ht=ht, opomba=opomba, slike=slike, izvor=k))
+        else:
+            dat, naslov, cov, opis, ht = VIDEI[k]
+            op = NAVODILO_REEL + ("\n\nVideo je velik (141 MB). Če imaš različico za telefon HG_05_Cinematic_tel.mp4, uporabi to."
+                                  if k == "V5" else "")
+            out.append(dict(st=st, dan=dan, vrsta=vrsta, naslov="REEL " + naslov, opis=opis, ht=ht, opomba=op,
+                            video=dat, naslovnica=cov, izvor=k))
+    return out
+
 
 ZGODBE_TEDEN = [
     ("Ponedeljek", "Trening dneva – 3 kratki posnetki vaje z besedilom", "—"),

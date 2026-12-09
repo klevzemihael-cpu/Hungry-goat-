@@ -1,5 +1,6 @@
 """Sestavi mapo »Instagram/« za @hungrygoat26: profil, objave po datumih (slike + opisi), zgodbe, izpostavljene,
-reelsi (naslovnice + scenariji + opisi), urnik in navodila (PDF).
+scenariji za nove reelse, urnik in navodila (PDF).
+Objave in zmontirani reelsi so po vrsti v »2 Objave« (vrstni red: plan() v ig_data.py).
 
 python cgp/ig_folder.py <objave_render> <zgodbe_render> <izhod>
   objave_render = izhod iz ig_posts.py, zgodbe_render = izhod iz ig_stories.py
@@ -14,7 +15,7 @@ ST = Path(sys.argv[2]).resolve()
 OUT = Path(sys.argv[3]).resolve()
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ig_data import HT, PROFIL, OBJAVE, REELSI, ZGODBE_TEDEN, ODGOVORI  # noqa: E402
+from ig_data import HT, PROFIL, REELSI, ZGODBE_TEDEN, ODGOVORI, plan  # noqa: E402
 
 
 def write(p, text):
@@ -39,13 +40,19 @@ write(OUT / "1 Profil" / "PROFIL – kaj vpisati.txt",
       "\nGumbi za stik: e-pošta in/ali telefon trenerja (Uredi profil → Možnosti za stik).")
 write(OUT / "1 Profil" / "ODGOVORI NA SPOROČILA.txt", ODGOVORI)
 
-# 2 Objave
-for num, dan, naslov, slike, ht, opis, opomba in OBJAVE:
-    d = OUT / "2 Objave" / f"{num} – {dan} – {naslov}"
-    for i, s in enumerate(slike, 1):
-        copy(POSTS / f"{s}.jpg", d / (f"{i}.jpg" if len(slike) > 1 else "slika.jpg"))
-    head = f"OBJAVA {num} · {dan} · {naslov}\n" + (f"Opomba: {opomba}\n" if opomba else "") + "Lokacija: Maribor\n\nOPIS (kopiraj vse spodaj):\n\n"
-    write(d / "OPIS.txt", head + opis + "\n\n" + HT[ht])
+# 2 Objave – vse po vrsti (fotografije in reelsi)
+for o in plan():
+    d = OUT / "2 Objave" / f"{o['st']} – {o['dan']} – {o['naslov']}"
+    if o["vrsta"] == "objava":
+        for i, s in enumerate(o["slike"], 1):
+            copy(POSTS / f"{s}.jpg", d / (f"{i}.jpg" if len(o["slike"]) > 1 else "slika.jpg"))
+    else:
+        copy(ST / "reelsi" / f"{o['naslovnica']}.jpg", d / "naslovnica.jpg")
+        write(d / "VIDEO.txt", f"Video: {o['video']}\nNa računalniku: D:\\Claude\\Video\\hungry_goat\n"
+                               "Na Google Drivu je video že v mapi te objave.")
+    head = f"OBJAVA {o['st']} · {o['dan']} · {o['naslov']}\n" + (f"Opomba: {o['opomba']}\n" if o["opomba"] else "") + \
+        "Lokacija: Maribor · objava ob 19:00\n\nOPIS (kopiraj vse spodaj):\n\n"
+    write(d / "OPIS.txt", head + o["opis"] + "\n\n" + HT[o["ht"]])
 
 # 3 Zgodbe
 for f in sorted(glob.glob(str(ST / "zgodbe" / "*.jpg"))):
@@ -70,20 +77,20 @@ write(OUT / "4 Izpostavljene zgodbe" / "NAVODILA.txt",
       "Kasneje v vsako dodajaj nove zgodbe na to temo.\n"
       "»Stranke« ustvari šele, ko bodo prave zgodbe strank (z njihovim dovoljenjem). Izmišljenih izjav ne objavljamo.")
 
-# 5 Reelsi
+# 5 Scenariji za naslednja snemanja (zmontirani videi so že v 2 Objave)
 covers = ST / "reelsi"
 for mapa, cov, naslov, dolzina, scen, opis, ht in REELSI:
-    d = OUT / "5 Reelsi (videi)" / mapa
+    d = OUT / "5 Scenariji za nove reelse" / mapa
     copy(covers / f"{cov}.jpg", d / "naslovnica.jpg")
     write(d / "SCENARIJ.txt",
-          f"REEL · {naslov} · {dolzina} · 9:16 (1080 × 1920)\n\nKo je video zmontiran, ga shrani v to mapo kot video.mp4.\n"
+          f"REEL · {naslov} · {dolzina} · 9:16 (1080 × 1920)\n\nIdeja za naslednje snemanje. Ko je video zmontiran, ga shrani v to mapo.\n"
           f"Naslovnica: naslovnica.jpg (Uredi naslovnico → Dodaj iz galerije).\n\nKADRI\n{scen}")
     write(d / "OPIS.txt", f"OPIS (kopiraj vse spodaj):\n\n{opis}\n\n{HT[ht]}")
 
 # 6 Urnik
-urnik = "URNIK OBJAV – @hungrygoat26\n\nObjave ob 19:00 (ponedeljek, sreda, petek). Zgodbe vsak dan.\n\n"
-urnik += "\n".join(f"{dan:<20} {num} {naslov}" for num, dan, naslov, *_ in OBJAVE)
-urnik += ("\n\nReelsi: ko so zmontirani, po vrsti iz mape 5 (R1, P1, C4, R2, C1, R3), dva na teden namesto fotografije."
-          "\nPo 23. 12.: ponedeljek fotografija ali karusel z nasvetom, sreda reel, petek reel ali fotografija.")
+urnik = "URNIK OBJAV – @hungrygoat26\n\nVse objave ob 19:00. Zgodbe vsak dan.\n\n"
+urnik += "\n".join(f"{o['dan']:<20} {o['st']} {o['naslov']}" for o in plan())
+urnik += ("\n\nPo 23. 12.: ponedeljek fotografija ali karusel z nasvetom, sreda reel, petek reel ali fotografija."
+          "\nNove reelse snemamo po scenarijih v mapi 5.")
 write(OUT / "6 URNIK OBJAV.txt", urnik)
 print("✓ mapa", OUT)

@@ -168,6 +168,11 @@ cover("c4-zadnja-ponovitev", "4055", "Hungry Goat", "Razlika je<br>v <em>zadnji.
 cover("r2-online", "4030", "Online coaching", "Trener v<br>tvojem <em>žepu.</em>")
 cover("c1-ritual", "4011", "5:30 zjutraj", "<em>Ritual.</em>")
 cover("r3-skupine", "4084", "Skupinske vadbe", "Hungry<br><em>Goat.</em>")
+# zmontirani videi (VIDEI v ig_data.py); V4 Online coaching uporabi r2-online
+cover("v1-uvod", "4152", "Osebni trener · Maribor", "Kdo je<br><em>Hungry Goat?</em>")
+cover("v2-osebni", "4081", "1 na 1", "Osebni<br><em>treningi.</em>")
+cover("v3-vodene", "4055", "Maribor", "Vodene<br><em>vadbe.</em>")
+cover("v5-stay-hungry", "4011", "Hungry Goat", "Stay<br><em>hungry.</em>")
 J["reelsi/p1-kroznik"] = page(f"""
 <div class='pad' style='top:560px'><div class='k' style='color:#C23A0E'>Prehrana</div>
 <div class='h' style='font-size:170px;margin-top:20px;color:#0E0E0E'>Roka je<br>tvoja<br><em>tehtnica.</em></div></div>""", bg="#F2EEE6", grain=False)

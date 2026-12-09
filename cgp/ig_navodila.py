@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "cgp"))
-from ig_data import PROFIL, OBJAVE, REELSI, ZGODBE_TEDEN, ODGOVORI  # noqa: E402
+from ig_data import PROFIL, ZGODBE_TEDEN, ODGOVORI, plan  # noqa: E402
 
 OUT = Path(sys.argv[1]).resolve()
 F = (ROOT / "cgp" / "fonts").as_uri()
@@ -14,9 +14,12 @@ e = lambda t: html.escape(t).replace("\n", "<br>")
 TYPES = {"01": "Fotografija", "02": "Prehrana", "03": "Motivacija", "04": "Motivacija", "05": "Karusel (2)", "06": "Uvod · pripni",
          "07": "Citat", "08": "Karusel (4) · pripni", "09": "Ponudba · pripni", "10": "Obleka", "11": "Skupinske vadbe", "12": "Ustanovni člani"}
 
-urnik = "".join(f"<tr><td>{e(d)}</td><td class='n'>{n}</td><td>{e(t.split(' (')[0])}</td><td>{TYPES[n]}</td></tr>" for n, d, t, *_ in OBJAVE)
+PLAN = plan()
+urnik = "".join(f"<tr><td>{e(o['dan'])}</td><td class='n'>{o['st']}</td><td>{e(o['naslov'].split(' (')[0])}</td>"
+                f"<td>{TYPES[o['izvor']] if o['vrsta'] == 'objava' else 'Reel (video)'}</td></tr>" for o in PLAN)
+videi = "".join(f"<tr><td class='n'>{o['st']}</td><td><b>{e(o['naslov'][5:])}</b></td><td>{e(o['dan'])}</td><td>{e(o['video'])}</td></tr>"
+                for o in PLAN if o["vrsta"] == "reel")
 zgodbe = "".join(f"<tr><td><b>{d}</b></td><td>{e(t)}</td></tr>" for d, t, _ in ZGODBE_TEDEN)
-reelsi = "".join(f"<tr><td class='n'>{m.split()[0]}</td><td><b>{e(n)}</b></td><td>{l}</td><td>{e(m)}</td></tr>" for m, _, n, l, *_ in REELSI)
 odg = "".join(f"<div class='dm'><b>{e(b.split(':')[0])}</b><p>{e(b.split(':', 1)[1].strip())}</p></div>" for b in ODGOVORI.split("\n\n")[1:])
 profil = "".join(f"<tr><td><b>{e(k)}</b></td><td>{e(v)}</td></tr>" for k, v in PROFIL.items())
 
@@ -65,12 +68,12 @@ th,.box{{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 ├─ NAVODILA – Instagram Hungry Goat.pdf   ← ta dokument
 ├─ Predogled profila.png                  ← tako naj profil izgleda
 ├─ 1 Profil/              profilna slika, kaj vpisati, odgovori na sporočila
-├─ 2 Objave/              12 map po datumih: slike + OPIS.txt
+├─ 2 Objave/              17 map po vrsti: fotografije in reelsi + OPIS.txt
 ├─ 3 Zgodbe (stories)/    predloge za zgodbe + urnik zgodb
 ├─ 4 Izpostavljene zgodbe/  naslovnice + vsebina za kroge pod biom
-├─ 5 Reelsi (videi)/      6 reelsov: naslovnica, scenarij, opis (sem pride video.mp4)
+├─ 5 Scenariji za nove reelse/  ideje za naslednje snemanje
 └─ 6 URNIK OBJAV.txt</div>
-<p>V vsaki mapi objave so slike (pri karuselu oštevilčene 1, 2, 3 … v vrstnem redu) in <b>OPIS.txt</b>: kopirajte celoten opis s ključniki in ga prilepite pod objavo.</p>
+<p>V vsaki mapi objave so slike (pri karuselu oštevilčene 1, 2, 3 … v vrstnem redu) in <b>OPIS.txt</b>: kopirajte celoten opis s ključniki in ga prilepite pod objavo. Pri reelsih je v mapi naslovnica, opis in ime videa. Na Google Drivu je v mapi vsake objave tudi sam video.</p>
 <div class="box"><b>Tri pravila, ki veljajo povsod:</b> cen ne objavljamo (vse je »po dogovoru«), TNT Gym ne omenjamo, v bio ne dajemo povezave na hungrygoat.com (domena ni naša).</div>
 
 </section>
@@ -78,7 +81,7 @@ th,.box{{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 <section>
 <div class="k">02</div><h2>Kako naj profil <em>izgleda</em></h2>
 <div class="two"><img src="{(OUT / 'Predogled profila.png').as_uri()}">
-<div><p>Tako bo profil izgledal 23. 12., ko bo objavljenih vseh 12 objav. Mreža izmenjuje fotografije, temne grafike, svetlo prehransko objavo in oranžno ponudbo, zato deluje kot celota.</p>
+<div><p>Tako bo profil izgledal 23. 12. (predogled kaže fotografije; reelsi se v mreži pokažejo z naslovnico). Mreža izmenjuje fotografije, temne grafike, svetlo prehransko objavo in oranžno ponudbo, zato deluje kot celota.</p>
 <ul><li><b>Zgoraj pripete 3 objave:</b> Uvod, Storitve, Prvi posvet. To so prve, ki jih vidi nov obiskovalec.</li>
 <li><b>Profilna slika:</b> glavni logotip na črni podlagi.</li>
 <li><b>Izpostavljene zgodbe:</b> 1 na 1, Online, Skupine, Hrana, Drop (Stranke pride, ko bodo prave zgodbe strank).</li>
@@ -114,7 +117,7 @@ th,.box{{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 <div class="box">Najboljši čas: <b>ponedeljek, sreda in petek ob 19:00</b>. Po dveh tednih v statistiki (Nadzorna plošča za profesionalce) preverite, kdaj so sledilci najbolj aktivni, in čas prilagodite.</div>
 <div class="k" style="margin-top:6mm">05</div><h2>Urnik <em>objav</em></h2>
 <table><tr><th>Dan</th><th>#</th><th>Objava</th><th>Vrsta</th></tr>{urnik}</table>
-<p>Danes (9. 12.) objavite 01–06 eno za drugo, Uvod zadnji. Po 23. 12. pridejo na vrsto reelsi (poglavje 8) – dva na teden.</p>
+<p>Danes (9. 12.) objavite 01–06 eno za drugo, Uvod zadnji. Reelsi so vmes, na dneve brez fotografije (poglavje 8). Po 23. 12.: ponedeljek fotografija ali karusel, sreda reel, petek reel ali fotografija.</p>
 </section>
 
 <section>
@@ -131,10 +134,11 @@ th,.box{{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
 <section>
 <div class="k">08</div><h2><em>Reelsi</em> (videi)</h2>
-<p>Za vsak reel je v mapi <i>5 Reelsi (videi)</i> pripravljena naslovnica, scenarij s kadri in napisi ter opis. Ko je video zmontiran, ga shranite v isto mapo kot <b>video.mp4</b>.</p>
-<table><tr><th>#</th><th>Reel</th><th>Dolžina</th><th>Mapa</th></tr>{reelsi}</table>
+<p>Zmontirani videi so v urniku med fotografijami. V mapi objave (npr. <i>2 Objave/07 – četrtek 10. 12. – REEL Uvod</i>) sta naslovnica in opis, na Google Drivu tudi video.</p>
+<table><tr><th>#</th><th>Reel</th><th>Dan</th><th>Video</th></tr>{videi}</table>
+<p>Za naslednje snemanje so v mapi <i>5 Scenariji za nove reelse</i> ideje s kadri, napisi, naslovnico in opisom.</p>
 <h3>Kako naložiti reel</h3>
-<ol><li>Instagram → <b>+</b> → Reel → izberite video.mp4.</li>
+<ol><li>Instagram → <b>+</b> → Reel → izberite video.</li>
 <li>Glasba: iz Instagramove knjižnice (metal ali težak instrumental), glasnost pod govorom nizko.</li>
 <li><b>Uredi naslovnico → Dodaj iz galerije</b> → naslovnica.jpg.</li>
 <li>Prilepite opis iz OPIS.txt, dodajte lokacijo Maribor, vklopite <b>Deli tudi v vir</b>.</li></ol>
@@ -153,7 +157,7 @@ th,.box{{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 <div class="rule"><b>✕</b><span>Brez izmišljenih izjav strank. Zgodbe in rezultati samo resnični, s pisnim dovoljenjem.</span></div>
 <div class="rule"><b>✓</b><span>Na vsaki fotografiji in posnetku se vidi <b>obraz ali vaja</b>, nikoli samo noge.</span></div>
 <div class="rule"><b>✓</b><span>Prehrana vedno <b>z dlanjo in pestjo</b>, brez štetja kalorij.</span></div>
-<div class="rule"><b>✓</b><span>Pred objavo 10 (Drop 02) preverite, da profil <b>@hungrygoat.clothing</b> obstaja.</span></div>
+<div class="rule"><b>✓</b><span>Pred objavo 14 (Drop 02) preverite, da profil <b>@hungrygoat.clothing</b> obstaja.</span></div>
 <div class="rule"><b>✓</b><span>Uporabniško ime je <b>@hungrygoat26</b> (hungrygoat je bil zaseden) – tako piše na vseh objavah in na spletni strani.</span></div>
 <div class="k" style="margin-top:8mm">11</div><h2>Kaj <em>merimo</em></h2>
 <p>Vsak ponedeljek v statistiki preverite: <b>sporočila z »GOAT«</b>, shranjevanja, deljenja, obiske profila in sledilce iz Maribora z okolico. Sporočila in novi posveti so pomembnejši od všečkov.</p>
