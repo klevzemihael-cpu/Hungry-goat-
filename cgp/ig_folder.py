@@ -1,4 +1,4 @@
-"""Sestavi mapo »Instagram/« za @hungrygoat: profil, objave po datumih (slike + opisi), zgodbe, izpostavljene,
+"""Sestavi mapo »Instagram/« za @hungrygoat26: profil, objave po datumih (slike + opisi), zgodbe, izpostavljene,
 reelsi (naslovnice + scenariji + opisi), urnik in navodila (PDF).
 
 python cgp/ig_folder.py <objave_render> <zgodbe_render> <izhod>
@@ -81,7 +81,7 @@ for mapa, cov, naslov, dolzina, scen, opis, ht in REELSI:
     write(d / "OPIS.txt", f"OPIS (kopiraj vse spodaj):\n\n{opis}\n\n{HT[ht]}")
 
 # 6 Urnik
-urnik = "URNIK OBJAV – @hungrygoat\n\nObjave ob 19:00 (ponedeljek, sreda, petek). Zgodbe vsak dan.\n\n"
+urnik = "URNIK OBJAV – @hungrygoat26\n\nObjave ob 19:00 (ponedeljek, sreda, petek). Zgodbe vsak dan.\n\n"
 urnik += "\n".join(f"{dan:<20} {num} {naslov}" for num, dan, naslov, *_ in OBJAVE)
 urnik += ("\n\nReelsi: ko so zmontirani, po vrsti iz mape 5 (R1, P1, C4, R2, C1, R3), dva na teden namesto fotografije."
           "\nPo 23. 12.: ponedeljek fotografija ali karusel z nasvetom, sreda reel, petek reel ali fotografija.")

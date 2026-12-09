@@ -1,4 +1,4 @@
-"""Besedila za Instagram @hungrygoat: profil, opisi objav, reelsi, zgodbe, odgovori na sporočila.
+"""Besedila za Instagram @hungrygoat26: profil, opisi objav, reelsi, zgodbe, odgovori na sporočila.
 Uporabljajo jih ig_folder.py (mapa + navodila) in stran cgp/predstavitev-instagram.
 Pravila: cen ne objavljamo (»po dogovoru«), TNT Gym ne omenjamo, brez povezave na hungrygoat.com."""
 
@@ -10,7 +10,7 @@ HT = {
 }
 
 PROFIL = {
-    "Uporabniško ime": "hungrygoat",
+    "Uporabniško ime": "hungrygoat26",
     "Ime": "Hungry Goat | Osebni trener Maribor",
     "Kategorija": "Osebni trener",
     "Bio": "Licenciran osebni trener · Maribor\n1 na 1 · online coaching · skupinske vadbe\nPrehrana brez štetja kalorij\n🐐 Napiši GOAT v DM",

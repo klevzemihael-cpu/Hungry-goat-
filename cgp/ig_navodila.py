@@ -1,4 +1,4 @@
-"""Navodila za Instagram @hungrygoat v PDF (A4).  python cgp/ig_navodila.py <mapa Instagram>"""
+"""Navodila za Instagram @hungrygoat26 v PDF (A4).  python cgp/ig_navodila.py <mapa Instagram>"""
 import glob, html, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -54,7 +54,7 @@ th,.box{{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 <div class="cover">
   <div><img src="{(ROOT / 'Logotipi' / 'glavni-logotip-bela.svg').as_uri()}"></div>
   <div><div class="k" style="color:#FF5A1F">Sadless Media × Hungry Goat</div>
-  <h1>Instagram<br><em>@hungrygoat</em></h1>
+  <h1>Instagram<br><em>@hungrygoat26</em></h1>
   <p style="margin-top:6mm;font-size:12pt;color:#cfc9be">Navodila: kako profil izgleda, kaj kam napisati in naložiti, urnik objav, zgodbe, reelsi in sporočila.</p></div>
   <div style="font:600 9pt Inter;letter-spacing:.2em;text-transform:uppercase;color:#8c877f">December 2026 · Maribor</div>
 </div>
@@ -154,7 +154,7 @@ th,.box{{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 <div class="rule"><b>✓</b><span>Na vsaki fotografiji in posnetku se vidi <b>obraz ali vaja</b>, nikoli samo noge.</span></div>
 <div class="rule"><b>✓</b><span>Prehrana vedno <b>z dlanjo in pestjo</b>, brez štetja kalorij.</span></div>
 <div class="rule"><b>✓</b><span>Pred objavo 10 (Drop 02) preverite, da profil <b>@hungrygoat.clothing</b> obstaja.</span></div>
-<div class="rule"><b>✓</b><span>Na objavah piše <b>@hungrygoat</b>. Če je uporabniško ime drugačno, sporočite – objave se popravijo v nekaj minutah.</span></div>
+<div class="rule"><b>✓</b><span>Uporabniško ime je <b>@hungrygoat26</b> (hungrygoat je bil zaseden) – tako piše na vseh objavah in na spletni strani.</span></div>
 <div class="k" style="margin-top:8mm">11</div><h2>Kaj <em>merimo</em></h2>
 <p>Vsak ponedeljek v statistiki preverite: <b>sporočila z »GOAT«</b>, shranjevanja, deljenja, obiske profila in sledilce iz Maribora z okolico. Sporočila in novi posveti so pomembnejši od všečkov.</p>
 <table><tr><th>Orientacijski cilj v 30 dneh</th><th>Vrednost</th></tr>
@@ -174,7 +174,7 @@ with sync_playwright() as pw:
     pg.evaluate("document.fonts.ready")
     pg.pdf(path=str(OUT / "NAVODILA – Instagram Hungry Goat.pdf"), format="A4", print_background=True,
            display_header_footer=True, header_template="<span></span>",
-           footer_template="<div style='width:100%;font:8px Arial;color:#999;text-align:center'>Instagram @hungrygoat · <span class='pageNumber'></span></div>",
+           footer_template="<div style='width:100%;font:8px Arial;color:#999;text-align:center'>Instagram @hungrygoat26 · <span class='pageNumber'></span></div>",
            margin={"top": "16mm", "bottom": "18mm", "left": "16mm", "right": "16mm"})
     b.close()
 tmp.unlink()

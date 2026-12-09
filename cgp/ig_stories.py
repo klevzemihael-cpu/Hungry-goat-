@@ -1,4 +1,4 @@
-"""Zgodbe (stories), vsebina izpostavljenih zgodb in naslovnice reelsov za @hungrygoat (1080 × 1920).
+"""Zgodbe (stories), vsebina izpostavljenih zgodb in naslovnice reelsov za @hungrygoat26 (1080 × 1920).
 
 python cgp/ig_stories.py <izhodna_mapa>
   → <izhod>/zgodbe/*.jpg, <izhod>/izpostavljene/*.jpg, <izhod>/reelsi/*.jpg

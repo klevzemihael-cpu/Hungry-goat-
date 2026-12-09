@@ -1,4 +1,4 @@
-"""Prvih 12 objav za Instagram @hungrygoat (1080 × 1350) + profilna slika.
+"""Prvih 12 objav za Instagram @hungrygoat26 (1080 × 1350) + profilna slika.
 
 python cgp/ig_posts.py <mapa_s_pripravljenimi_fotografijami> <izhodna_mapa>
 """
@@ -45,7 +45,7 @@ def page(body, bg="#0E0E0E"):
     return f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}</style></head><body><div class='post' style='background:{bg}'>{body}<div class='grain'></div></div></body></html>"
 
 
-def foot(dark=False, handle="@hungrygoat"):
+def foot(dark=False, handle="@hungrygoat26"):
     src = f"{LOGO}/metal-napis-ena-vrstica-crn.svg" if dark else f"{BRAND}/bm-line.svg"
     col = "#5b5750" if dark else "#A39E95"
     return f"<div class='foot'><img src='{src}'><span style='color:{col}'>{handle}</span></div>"
